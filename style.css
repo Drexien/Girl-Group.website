@@ -1,3 +1,4 @@
+
 /* ================================= */
 /* GENERAL */
 /* ================================= */
@@ -23,6 +24,10 @@
     --muted-color: #BDB0D2;
 
     --border-color: rgba(195, 139, 255, 0.3);
+
+    --gold: #D6AD65;
+    --light-gold: #FFE2A8;
+    --gold-text: #FFF3DC;
 }
 
 html {
@@ -37,6 +42,31 @@ body {
     color: var(--text-color);
     overflow-x: hidden;
     position: relative;
+    isolation: isolate;
+}
+
+/* FIXED GALAXY BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -8px;
+    z-index: -1;
+
+    background:
+        linear-gradient(
+            rgba(8, 4, 18, 0.65),
+            rgba(8, 4, 18, 0.75)
+        ),
+        url("galaxy-bg.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    filter: blur(3px);
+    transform: scale(1.02);
+    pointer-events: none;
 }
 
 h1, h2, h3 {
@@ -71,11 +101,8 @@ section {
     overflow: hidden;
     pointer-events: none;
     z-index: 0;
-    background:
-        radial-gradient(ellipse at 50% 50%, #17102e 0%, #090817 70%);
+    background: transparent;
 }
-
-/* Soft moving nebula clouds */
 
 .nebula {
     position: absolute;
@@ -127,15 +154,13 @@ section {
     }
 }
 
-
-/* Star layers */
+/* STAR LAYERS */
 
 .stars {
     position: absolute;
     inset: -100%;
     width: 300%;
     height: 300%;
-
     background-repeat: repeat;
     animation: starDrift 100s linear infinite;
 }
@@ -180,8 +205,7 @@ section {
     }
 }
 
-
-/* Shooting stars */
+/* SHOOTING STARS */
 
 .shooting-star {
     position: absolute;
@@ -232,8 +256,7 @@ section {
     }
 }
 
-
-/* Floating particles */
+/* FLOATING PARTICLES */
 
 .floating-particles span {
     position: absolute;
@@ -243,7 +266,6 @@ section {
     background: #D8B9FF;
     box-shadow: 0 0 12px 2px rgba(183, 106, 255, 0.7);
     opacity: 0.5;
-
     animation: particleFloat 12s ease-in-out infinite;
 }
 
@@ -532,13 +554,15 @@ section {
 
 @keyframes imageGlow {
     from {
-        box-shadow: 0 0 20px rgba(183, 106, 255, 0.25),
-                    0 0 45px rgba(183, 106, 255, 0.1);
+        box-shadow:
+            0 0 20px rgba(183, 106, 255, 0.25),
+            0 0 45px rgba(183, 106, 255, 0.1);
     }
 
     to {
-        box-shadow: 0 0 35px rgba(183, 106, 255, 0.55),
-                    0 0 75px rgba(183, 106, 255, 0.25);
+        box-shadow:
+            0 0 35px rgba(183, 106, 255, 0.55),
+            0 0 75px rgba(183, 106, 255, 0.25);
     }
 }
 
@@ -758,11 +782,9 @@ section {
 .member-card {
     padding: 3rem 2rem;
     text-align: center;
-
     background: var(--card-bg);
     border: 1px solid var(--border-color);
     border-radius: 2rem;
-
     backdrop-filter: blur(15px);
     transition: 0.4s ease;
 }
@@ -810,13 +832,26 @@ section {
     color: var(--muted-color);
     margin-bottom: 2rem;
 }
-
 .member-link {
-    color: var(--light-purple);
-    font-size: 1.4rem;
+    color: #B38A45 !important;
+    font-size: 16px; /* Increase this value */
+    font-weight: 600;
     transition: 0.3s ease;
 }
 
+.member-link {
+    color: #B38A45 !important;
+    transition: 0.3s ease;
+}
+
+.member-link i {
+    color: #B38A45;
+}
+
+.member-link:hover {
+    color: #D6AD65 !important;
+    text-shadow: 0 0 8px rgba(179, 138, 69, 0.3);
+}
 .member-link:hover {
     color: white;
     text-shadow: 0 0 10px var(--main-color);
@@ -971,7 +1006,6 @@ section {
     width: 100%;
     max-width: 120rem;
     margin: auto;
-
     display: grid;
     grid-template-columns: 0.85fr 1.15fr;
     align-items: center;
@@ -1007,23 +1041,39 @@ section {
     letter-spacing: 0.2rem;
 }
 
+/* GOLD FROSTED GLASS PROFILE PANEL */
+
+.profile-content {
+    background: rgba(75, 55, 32, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    padding: 30px;
+
+    box-shadow:
+        0 0 25px rgba(214, 173, 101, 0.25),
+        0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
 .profile-content h1 {
     font-size: clamp(4rem, 6vw, 7rem);
     margin-bottom: 1rem;
-    color: var(--text-color);
+    color: var(--light-gold);
 }
 
 .profile-content h3 {
     font-size: 2.5rem;
     font-style: italic;
     font-weight: 400;
-    color: var(--light-purple);
+    color: #F5D49A;
     margin-bottom: 2rem;
 }
 
 .profile-content > p:not(.eyebrow) {
     font-size: 1.6rem;
-    color: var(--muted-color);
+    color: var(--gold-text);
     margin-bottom: 3rem;
 }
 
@@ -1034,35 +1084,49 @@ section {
     margin-bottom: 3rem;
 }
 
+/* GOLD DETAIL CARDS */
+
 .detail-card {
     display: flex;
     align-items: flex-start;
     gap: 1.5rem;
     padding: 2rem;
-    border-radius: 1.5rem;
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
+
+    background: rgba(105, 77, 43, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1.5px solid var(--gold);
+    border-radius: 15px;
+
+    box-shadow:
+        0 0 15px rgba(214, 173, 101, 0.15),
+        inset 0 1px 2px rgba(255, 225, 170, 0.2);
+
     transition: 0.3s ease;
 }
 
 .detail-card:hover {
     transform: translateY(-4px);
-    border-color: var(--main-color);
-    box-shadow: 0 0 18px rgba(183, 106, 255, 0.15);
+    border-color: #FFE2A8;
+    box-shadow:
+        0 0 20px rgba(214, 173, 101, 0.3),
+        inset 0 1px 2px rgba(255, 225, 170, 0.2);
 }
 
 .detail-card i {
     font-size: 2.5rem;
-    color: var(--main-color);
+    color: #FFD780;
 }
 
 .detail-card h4 {
     font-size: 1.5rem;
     margin-bottom: 0.7rem;
+    color: var(--light-gold);
 }
 
 .detail-card p {
-    color: var(--muted-color);
+    color: var(--gold-text);
     font-size: 1.3rem;
 }
 
@@ -1118,6 +1182,155 @@ section {
 
 
 /* ================================= */
+/* SCHEDULE TABLE */
+/* ================================= */
+
+.schedule-section,
+.message-section {
+    min-height: auto;
+    padding-top: 8rem;
+}
+
+.table-wrapper {
+    max-width: 100rem;
+    margin: 0 auto;
+    overflow-x: auto;
+    border-radius: 2rem;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    backdrop-filter: blur(15px);
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.5rem;
+    text-align: left;
+}
+
+.schedule-table caption {
+    padding: 2rem 2.5rem;
+    font-family: "Playfair Display", serif;
+    font-size: 2.2rem;
+    font-style: italic;
+    text-align: left;
+    color: var(--light-purple);
+}
+
+.schedule-table th,
+.schedule-table td {
+    padding: 1.6rem 2.5rem;
+    white-space: nowrap;
+}
+
+.schedule-table thead th {
+    background: rgba(183, 106, 255, 0.14);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--light-purple);
+    font-weight: 600;
+}
+
+.schedule-table tbody tr {
+    border-bottom: 1px solid rgba(195, 139, 255, 0.12);
+    transition: background 0.3s ease;
+}
+
+.schedule-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.schedule-table tbody tr:hover {
+    background: rgba(183, 106, 255, 0.1);
+}
+
+.schedule-table td {
+    color: var(--muted-color);
+}
+
+.schedule-table td:first-child {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+
+/* ================================= */
+/* MESSAGE FORM */
+/* ================================= */
+
+.message-form {
+    max-width: 70rem;
+    margin: 0 auto;
+    padding: 4rem;
+    border-radius: 2rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(15px);
+}
+
+.form-group {
+    margin-bottom: 2.2rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.8rem;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--light-purple);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 1.4rem 1.8rem;
+    border-radius: 1.2rem;
+    border: 1px solid var(--border-color);
+    background: rgba(9, 8, 23, 0.7);
+    color: var(--text-color);
+    font-family: "DM Sans", sans-serif;
+    font-size: 1.5rem;
+    transition: 0.3s ease;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group select option {
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--muted-color);
+    opacity: 0.7;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--main-color);
+    box-shadow: 0 0 18px rgba(183, 106, 255, 0.3);
+}
+
+.message-form .btn {
+    cursor: pointer;
+    font-family: "DM Sans", sans-serif;
+}
+
+.form-status {
+    margin-top: 2rem;
+    font-size: 1.5rem;
+    color: var(--light-purple);
+    min-height: 2.4rem;
+}
+
+
+/* ================================= */
 /* RESPONSIVE DESIGN */
 /* ================================= */
 
@@ -1139,7 +1352,6 @@ section {
         gap: 4rem;
     }
 }
-
 
 @media (max-width: 850px) {
 
@@ -1217,7 +1429,6 @@ section {
     }
 }
 
-
 @media (max-width: 550px) {
 
     html {
@@ -1263,6 +1474,10 @@ section {
         grid-template-columns: 1fr;
     }
 
+    .profile-content {
+        padding: 2.5rem 2rem;
+    }
+
     .profile-image img {
         height: 38rem;
     }
@@ -1276,6 +1491,14 @@ section {
         font-size: 1.3rem;
     }
 
+    .message-form {
+        padding: 2.5rem 2rem;
+    }
+
+    .schedule-table th,
+    .schedule-table td {
+        padding: 1.3rem 1.6rem;
+    }
 }
 
 
@@ -1298,287 +1521,366 @@ section {
         opacity: 1;
         transform: none;
     }
-
 }
 
+/* GOLD MEMBER PROFILE THEME */
 
-/* ================================= */
-/* SCHEDULE TABLE */
-/* ================================= */
-
-.schedule-section,
-.message-section {
-    min-height: auto;
-    padding-top: 8rem;
-}
-
-.table-wrapper {
-    max-width: 100rem;
-    margin: 0 auto;
-    overflow-x: auto;
-    border-radius: 2rem;
-    border: 1px solid var(--border-color);
-    background: var(--card-bg);
+.profile-content {
+    background: rgba(75, 55, 32, 0.95) !important;
+    border: 2px solid #D6AD65 !important;
+    border-radius: 20px;
+    padding: 35px;
+    color: #FFF3DC !important;
+    box-shadow: 0 0 25px rgba(214, 173, 101, 0.3);
     backdrop-filter: blur(15px);
 }
 
-.schedule-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 1.5rem;
-    text-align: left;
+.detail-card {
+    background: rgba(105, 77, 43, 0.9) !important;
+    border: 1px solid #D6AD65 !important;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 15px;
+    color: #FFF3DC !important;
+    box-shadow: 0 0 15px rgba(214, 173, 101, 0.2);
 }
 
-.schedule-table caption {
-    padding: 2rem 2.5rem;
-    font-family: "Playfair Display", serif;
-    font-size: 2.2rem;
-    font-style: italic;
-    text-align: left;
-    color: var(--light-purple);
+.detail-card h3,
+.detail-card i {
+    color: #FFE2A8 !important;
 }
 
-.schedule-table th,
-.schedule-table td {
-    padding: 1.6rem 2.5rem;
-    white-space: nowrap;
+.detail-card p {
+    color: #FFF3DC !important;
+}
+/* GOLD ACCENTS FOR HOMEPAGE */
+
+:root {
+    --main-color: #D6AD65;
+    --secondary-color: #FFE2A8;
+    --gold: #D6AD65;
+    --light-gold: #FFE2A8;
+    --gold-text: #FFF3DC;
 }
 
-.schedule-table thead th {
-    background: rgba(183, 106, 255, 0.14);
-    border-top: 1px solid var(--border-color);
-    border-bottom: 1px solid var(--border-color);
-    color: var(--light-purple);
-    font-weight: 600;
+/* Headings */
+.heading span,
+.home-content h1 span {
+    color: #D6AD65;
 }
 
-.schedule-table tbody tr {
-    border-bottom: 1px solid rgba(195, 139, 255, 0.12);
-    transition: background 0.3s ease;
+/* Buttons */
+.btn {
+    border-color: #D6AD65;
 }
 
-.schedule-table tbody tr:last-child {
-    border-bottom: none;
+.btn:hover {
+    background: #D6AD65;
+    color: #090817;
 }
 
-.schedule-table tbody tr:hover {
-    background: rgba(183, 106, 255, 0.1);
+/* Navigation */
+.navbar a:hover,
+.navbar a.active {
+    color: #D6AD65;
 }
 
-.schedule-table td {
-    color: var(--muted-color);
+/* Section headings */
+section h2 span {
+    color: #D6AD65;
 }
 
-.schedule-table td:first-child {
-    color: var(--text-color);
-    font-weight: 600;
+/* Cards */
+.member-card,
+.project-card,
+.detail-card {
+    border-color: rgba(214, 173, 101, 0.65);
 }
 
-@media (max-width: 768px) {
-    .schedule-table {
-        min-width: 700px;
-    }
+.member-card:hover,
+.project-card:hover {
+    border-color: #D6AD65;
+    box-shadow: 0 0 20px rgba(214, 173, 101, 0.3);
 }
 
-/* ================================= */
-/* MESSAGE FORM */
-/* ================================= */
-
-.message-form {
-    max-width: 70rem;
-    margin: 0 auto;
-    padding: 4rem;
-    border-radius: 2rem;
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    backdrop-filter: blur(15px);
+/* Icons */
+.member-card i,
+.project-card i {
+    color: #FFE2A8;
 }
+/* GOLD TEXT ACCENTS */
 
-.form-group {
-    margin-bottom: 2.2rem;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 0.8rem;
-    font-size: 1.4rem;
-    font-weight: 500;
-    color: var(--light-purple);
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 1.4rem 1.8rem;
-    border-radius: 1.2rem;
-    border: 1px solid var(--border-color);
-    background: rgba(9, 8, 23, 0.7);
-    color: var(--text-color);
-    font-family: "DM Sans", sans-serif;
-    font-size: 1.5rem;
-    transition: 0.3s ease;
-}
-
-.form-group textarea {
-    resize: vertical;
-}
-
-.form-group select option {
-    background: var(--bg-color);
-    color: var(--text-color);
-}
-
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-    color: var(--muted-color);
-    opacity: 0.7;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    outline: none;
-    border-color: var(--main-color);
-    box-shadow: 0 0 18px rgba(183, 106, 255, 0.3);
-}
-
-.message-form .btn {
-    cursor: pointer;
-    font-family: "DM Sans", sans-serif;
-}
-
-.form-status {
-    margin-top: 2rem;
-    font-size: 1.5rem;
-    color: var(--light-purple);
-    min-height: 2.4rem;
-}
-
-@media (max-width: 550px) {
-
-    .message-form {
-        padding: 2.5rem 2rem;
-    }
-
-    .schedule-table th,
-    .schedule-table td {
-        padding: 1.3rem 1.6rem;
-    }
-
-}
-
-
-/* ================================= */
-/* DESIGN POLISH */
-/* ================================= */
-
-/* Staggered reveal: member cards appear one after another */
-.members-container .member-card:nth-child(2) { transition-delay: 0.1s; }
-.members-container .member-card:nth-child(3) { transition-delay: 0.2s; }
-.members-container .member-card:nth-child(5) { transition-delay: 0.1s; }
-.members-container .member-card:nth-child(6) { transition-delay: 0.2s; }
-
-/* Glowing divider line between sections */
-section + section::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 15%;
-    width: 70%;
-    height: 1px;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(183, 106, 255, 0.5),
-        transparent
-    );
-}
-
-/* Table rows: subtle zebra stripes */
-.schedule-table tbody tr:nth-child(even) {
-    background: rgba(183, 106, 255, 0.05);
-}
-
-/* Gallery and project photos: soft purple tint on hover */
-.gallery-item::after,
-.project-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(183, 106, 255, 0.18);
-    opacity: 0;
-    transition: 0.4s ease;
-    pointer-events: none;
-}
-
-.gallery-item:hover::after,
-.project-card:hover::after {
-    opacity: 1;
-}
-
-/* Visible keyboard focus */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-    outline: 2px solid var(--light-purple);
-    outline-offset: 4px;
-}
-
-
-/* ================================= */
-/* SERENDIPITY-STYLE LOOK */
-/* ================================= */
-
-/* Gradient headline */
 .home-content h1 {
-    background: linear-gradient(90deg, #E3C8FF, #B76AFF 55%, #7A5CFF);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #FFF3DC;
 }
 
 .home-content h1 span {
-    color: inherit;
-    text-shadow: none;
+    color: #D6AD65;
 }
 
-/* Glass cards with a gradient border */
-.member-card,
-.project-card,
-.value-card {
-    background:
-        linear-gradient(rgba(20, 14, 42, 0.85), rgba(20, 14, 42, 0.85)) padding-box,
-        linear-gradient(145deg, rgba(216, 185, 255, 0.55), rgba(121, 86, 168, 0.1)) border-box;
-    border: 1px solid transparent;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+.home-content h3 {
+    color: #FFE2A8;
 }
 
-.value-card:hover {
-    background:
-        linear-gradient(rgba(54, 30, 90, 0.85), rgba(54, 30, 90, 0.85)) padding-box,
-        linear-gradient(145deg, rgba(216, 185, 255, 0.7), rgba(121, 86, 168, 0.2)) border-box;
+.heading {
+    color: #FFF3DC;
 }
 
-/* Glowing pill buttons on member cards */
-.member-link {
-    display: inline-block;
-    padding: 1rem 2.4rem;
-    border-radius: 5rem;
-    background: rgba(183, 106, 255, 0.14);
-    border: 1px solid rgba(216, 185, 255, 0.4);
-    box-shadow: 0 0 18px rgba(183, 106, 255, 0.2);
+.heading span {
+    color: #D6AD65;
 }
 
-.member-link:hover {
-    background: rgba(183, 106, 255, 0.3);
+/* About section */
+.about-content h2 span,
+.about-content h3 {
+    color: #D6AD65;
 }
 
-/* Soft glow behind the hero photo */
-.hero-image {
-    box-shadow:
-        0 0 60px rgba(183, 106, 255, 0.45),
-        0 0 140px rgba(121, 86, 168, 0.3);
+/* Member names */
+.member-card h3 {
+    color: #FFE2A8;
+}
+
+/* Project titles */
+.project-card h3 {
+    color: #FFE2A8;
+}
+
+/* Schedule headings */
+.schedule h2 span {
+    color: #D6AD65;
+}
+
+/* Contact and footer highlights */
+.contact h2 span,
+.footer p span {
+    color: #D6AD65;
+}
+
+/* Small descriptions and labels */
+.eyebrow,
+.section-subtitle {
+    color: #D6AD65;
+}
+/* GIRLIES - GOLD TEXT */
+
+.member-card h3 {
+    color: #FFE2A8 !important;
+}
+
+.member-card p {
+    color: #D6AD65 !important;
+}
+
+.member-card .member-role {
+    color: #D6AD65 !important;
+}
+
+.member-card:hover h3 {
+    color: #FFF3DC !important;
+    text-shadow: 0 0 12px rgba(214, 173, 101, 0.5);
+}
+/* GOLD HIGHLIGHT FOR ABOUT HEADING */
+.about-content h2 {
+    color: #FFF3DC;
+}
+
+.about-content h2 span {
+    color: #D6AD65 !important;
+}
+/* FORCE ABOUT HEADING HIGHLIGHT TO GOLD */
+h2.heading span {
+    color: #D6AD65 !important;
+}
+.heading span {
+    color: #D6AD65 !important;
+}
+/* =========================================
+   GOLD GLASSMORPHISM ACCENTS
+========================================= */
+
+/* CLASS SCHEDULE */
+.schedule table,
+.schedule .schedule-container {
+    background: rgba(75, 55, 32, 0.18);
+    border: 1px solid rgba(214, 173, 101, 0.35);
+    box-shadow: 0 8px 32px rgba(214, 173, 101, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.schedule th {
+    color: #FFE2A8;
+    background: rgba(214, 173, 101, 0.13);
+}
+
+.schedule td {
+    color: #FFF3DC;
+    border-color: rgba(214, 173, 101, 0.18);
+}
+
+.schedule tr:hover td {
+    background: rgba(214, 173, 101, 0.09);
+}
+
+/* MESSAGE SECTION */
+.message form,
+.message .message-container {
+    background: rgba(75, 55, 32, 0.18);
+    border: 1px solid rgba(214, 173, 101, 0.35);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(214, 173, 101, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.message input,
+.message textarea {
+    background: rgba(9, 8, 23, 0.45);
+    border: 1px solid rgba(214, 173, 101, 0.3);
+    color: #FFF3DC;
+}
+
+.message input:focus,
+.message textarea:focus {
+    border-color: #D6AD65;
+    box-shadow: 0 0 12px rgba(214, 173, 101, 0.15);
+}
+
+.message input::placeholder,
+.message textarea::placeholder {
+    color: rgba(255, 226, 168, 0.65);
+}
+
+/* STAY CONNECTED / CONTACT */
+.contact .contact-info,
+.contact .contact-card,
+.contact .social-media a {
+    background: rgba(75, 55, 32, 0.16);
+    border: 1px solid rgba(214, 173, 101, 0.3);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.contact .social-media a:hover {
+    background: rgba(214, 173, 101, 0.2);
+    border-color: #D6AD65;
+    box-shadow: 0 0 18px rgba(214, 173, 101, 0.2);
+}
+
+/* GOLD TEXT DETAILS */
+.schedule h2 span,
+.message h2 span,
+.contact h2 span {
+    color: #D6AD65 !important;
+}
+/* GOLD GLASS: CLASS SCHEDULE */
+.schedule-section .table-wrapper {
+    background: rgba(75, 55, 32, 0.18);
+    border: 1px solid rgba(214, 173, 101, 0.4);
+    border-radius: 20px;
+    padding: 15px;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 8px 32px rgba(214, 173, 101, 0.08);
+}
+
+.schedule-table caption {
+    color: #FFE2A8;
+}
+
+.schedule-table th {
+    color: #FFE2A8;
+    background: rgba(214, 173, 101, 0.16);
+    border-color: rgba(214, 173, 101, 0.3);
+}
+
+.schedule-table td {
+    color: #FFF3DC;
+    border-color: rgba(214, 173, 101, 0.2);
+}
+
+.schedule-table tr:hover td {
+    background: rgba(214, 173, 101, 0.1);
+}
+/* GOLD GLASS: MESSAGE */
+.message-section .message-form {
+    background: rgba(75, 55, 32, 0.2);
+    border: 1px solid rgba(214, 173, 101, 0.4);
+    border-radius: 22px;
+    padding: 35px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 8px 35px rgba(214, 173, 101, 0.09);
+}
+
+.message-form label {
+    color: #FFE2A8;
+}
+
+.message-form input,
+.message-form textarea,
+.message-form select {
+    background: rgba(9, 8, 23, 0.5);
+    border: 1px solid rgba(214, 173, 101, 0.3);
+    color: #FFF3DC;
+}
+
+.message-form input:focus,
+.message-form textarea:focus,
+.message-form select:focus {
+    border-color: #D6AD65;
+    box-shadow: 0 0 12px rgba(214, 173, 101, 0.2);
+    outline: none;
+}
+
+.message-form input::placeholder,
+.message-form textarea::placeholder {
+    color: rgba(255, 226, 168, 0.55);
+}
+/* GOLD GLASS: CONTACT */
+.contact-container .contact-info,
+.contact-container .contact-message {
+    background: rgba(75, 55, 32, 0.2);
+    border: 1px solid rgba(214, 173, 101, 0.4);
+    border-radius: 22px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 8px 32px rgba(214, 173, 101, 0.08);
+}
+
+.contact-info h3,
+.contact-message h3 {
+    color: #FFE2A8;
+}
+
+.contact-info p,
+.contact-message p {
+    color: #FFF3DC;
+}
+
+.social-links a {
+    border: 1px solid rgba(214, 173, 101, 0.5);
+    color: #FFE2A8;
+    background: rgba(214, 173, 101, 0.08);
+    transition: 0.3s ease;
+}
+
+.social-links a:hover {
+    background: rgba(214, 173, 101, 0.2);
+    color: #FFF3DC;
+    box-shadow: 0 0 18px rgba(214, 173, 101, 0.25);
+}
+/* GOLD SECTION HEADINGS */
+.schedule-section .heading span,
+.message-section .section-heading h2 span,
+#contact .section-heading h2 span {
+    color: #D6AD65 !important;
+}
+.logo span {
+    color: #D6AD65 !important;
+}
+.header {
+    border: 1px solid rgba(214, 173, 101, 0.65);
+    box-shadow: 0 4px 20px rgba(214, 173, 101, 0.08);
 }
