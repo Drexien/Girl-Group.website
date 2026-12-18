@@ -1884,3 +1884,130 @@ h2.heading span {
     border: 1px solid rgba(214, 173, 101, 0.65);
     box-shadow: 0 4px 20px rgba(214, 173, 101, 0.08);
 }
+/* GOLD BORDERS ONLY - REMAINING GLASSMORPHISM */
+
+.about-image,
+.value-card,
+.profile-image,
+.navbar {
+    border-color: rgba(214, 173, 101, 0.65) !important;
+}
+/* MATCH PURPLE GLASS BACKGROUND */
+
+.schedule-section .table-wrapper,
+.message-section .message-form {
+    background: rgba(24, 17, 47, 0.72) !important;
+}
+/* MATCH PURPLE GLASS BACKGROUND */
+
+.schedule-section .table-wrapper,
+.message-section .message-form,
+.contact-container .contact-info,
+.contact-container .contact-message {
+    background: rgba(24, 17, 47, 0.72) !important;
+}
+/* MATCH THE FIRST HTML: PURPLE GLASS + GOLD BORDERS */
+
+.profile-image,
+.profile-content,
+.detail-card {
+    background: rgba(24, 17, 47, 0.72) !important;
+    border: 1px solid rgba(214, 173, 101, 0.65) !important;
+}
+
+/* Keep the profile number consistent */
+.profile-number {
+    background: rgba(24, 17, 47, 0.85);
+    border-color: rgba(214, 173, 101, 0.65);
+}
+/* GRADIENT FADE FOR TEXT OVER PHOTOS */
+
+.member-card {
+    position: relative;
+    overflow: hidden;
+}
+
+
+.project-card {
+    position: relative;
+    overflow: hidden;
+}
+
+/* PHOTO - BACK */
+.project-card img {
+    position: relative;
+    z-index: 0;
+}
+
+/* GRADIENT - MIDDLE */
+.project-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        to bottom,
+        transparent 30%,
+        rgba(9, 8, 23, 0.25) 55%,
+        rgba(9, 8, 23, 0.75) 100%
+    );
+    pointer-events: none;
+}
+
+/* TEXT - FRONT */
+.project-card > * {
+    position: relative;
+    z-index: 2;
+}
+/* ================================= */
+/* ACTIVITIES: PHOTO + GRADIENT + TEXT */
+/* ================================= */
+
+.project-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* PHOTO - BACK */
+.project-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+/* GRADIENT - MIDDLE */
+.project-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        to bottom,
+        transparent 25%,
+        rgba(9, 8, 23, 0.35) 50%,
+        rgba(9, 8, 23, 0.85) 75%,
+        #090817 100%
+    );
+    pointer-events: none;
+}
+
+/* TEXT - FRONT */
+.project-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+}
+/* TECH TALKS TITLE AND DESCRIPTION */
+.project-info h3 {
+    color: #FFE2A8 !important;
+}
+
+.project-info span {
+    color: #D6AD65 !important;
+}
