@@ -2011,3 +2011,117 @@ h2.heading span {
 .project-info span {
     color: #D6AD65 !important;
 }
+@media (max-width: 768px) {
+    .about-image img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+}
+/* ================================= */
+/* ELEGANT GOLD & PURPLE NAVBAR */
+/* ================================= */
+
+.header {
+    background: rgba(15, 10, 32, 0.82);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    border: 1px solid rgba(214, 173, 101, 0.45);
+    border-radius: 5rem;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.25),
+        0 0 20px rgba(214, 173, 101, 0.07);
+
+    padding: 1.5rem 3.5rem;
+}
+
+/* LOGO */
+.logo {
+    font-size: 2.1rem;
+    letter-spacing: 0.1rem;
+    line-height: 1.1;
+    color: #FFF3DC;
+}
+
+.logo span {
+    color: #D6AD65 !important;
+    font-size: 1.4rem;
+    letter-spacing: 0.35rem;
+}
+
+/* NAVIGATION LINKS */
+.navbar {
+    gap: 1.2rem;
+}
+
+.navbar a {
+    position: relative;
+    padding: 1rem 1.5rem;
+    border-radius: 3rem;
+
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: #E8DDF5;
+
+    transition: all 0.3s ease;
+}
+
+/* REMOVE OLD UNDERLINE */
+.navbar a::after {
+    display: none;
+}
+
+/* HOVER EFFECT */
+.navbar a:hover {
+    color: #FFE2A8;
+    background: rgba(214, 173, 101, 0.12);
+    box-shadow: 0 0 15px rgba(214, 173, 101, 0.08);
+}
+
+/* ACTIVE LINK */
+.navbar a.active {
+    color: #090817;
+    background: linear-gradient(
+        135deg,
+        #FFE2A8,
+        #D6AD65
+    );
+
+    box-shadow: 0 3px 15px rgba(214, 173, 101, 0.25);
+}
+
+/* MENU ICON */
+#menu-icon {
+    color: #FFE2A8;
+    transition: 0.3s ease;
+}
+
+#menu-icon:hover {
+    color: #FFFFFF;
+    text-shadow: 0 0 12px #D6AD65;
+}
+
+/* MOBILE NAVBAR */
+@media (max-width: 850px) {
+
+    .navbar {
+        background: rgba(15, 10, 32, 0.97);
+        border: 1px solid rgba(214, 173, 101, 0.45);
+        border-radius: 2rem;
+        padding: 2.5rem;
+
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    .navbar a {
+        width: 100%;
+        text-align: center;
+        padding: 1.3rem;
+    }
+
+    .navbar a.active {
+        border-radius: 3rem;
+    }
+}
